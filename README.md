@@ -1,6 +1,6 @@
-# RISE Student Admission and Onboarding Automation
+# CoursesX Student Admission and Onboarding Automation
 
-RISE is a Student Admission and Onboarding Automation system for managing the
+CoursesX is a Student Admission and Onboarding Automation system for managing the
 journey from course discovery and application submission through administrative
 review, payment tracking, and enrollment confirmation.
 
@@ -25,14 +25,14 @@ a public student application flow and a protected administrative workflow.
 
 ## Architecture
 
-![RISE technical architecture](docs/images/technical-architecture.png)
+![CoursesX technical architecture](docs/images/technical-architecture.png)
 
 The n8n concepts shown in the original reference architecture are implemented
 with Make.com in this project.
 
 ## Component communication
 
-![RISE component communication](docs/images/component-communication.png)
+![CoursesX component communication](docs/images/component-communication.png)
 
 - **Student/Admin browser:** sends HTTPS requests to Next.js.
 - **Next.js:** renders public/admin pages, validates requests, orchestrates
@@ -138,7 +138,7 @@ The callback endpoint is:
 POST /api/integrations/make/notification-result
 ```
 
-It is authenticated with `x-rise-callback-secret`. The Make API-key header is
+It is authenticated with `x-coursesx-callback-secret`. The Make API-key header is
 `x-make-apikey`.
 
 ## Repository structure

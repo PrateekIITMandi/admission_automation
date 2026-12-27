@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { createClient } from "@supabase/supabase-js";
 
 const steps = [
   {
@@ -18,7 +19,31 @@ const steps = [
   },
 ];
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  let courses:
+    | {
+        id: string;
+        code: string;
+        name: string;
+        fee_amount: number;
+        currency: string;
+      }[]
+    | null = null;
+
+  if (url && key) {
+    const supabase = createClient(url, key);
+    const { data } = await supabase
+      .from("courses")
+      .select("id,code,name,fee_amount,currency")
+      .eq("is_active", true)
+      .order("name");
+    courses = data;
+  }
+
   return (
     <main>
       <section className="relative overflow-hidden bg-slate-950 text-white">
@@ -75,6 +100,34 @@ export default function HomePage() {
               </p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="bg-slate-50 py-20">
+        <div className="mx-auto max-w-6xl px-6">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
+            Available courses
+          </p>
+          <h2 className="mt-3 text-3xl font-bold text-slate-950">
+            Choose where to begin
+          </h2>
+          {courses && courses.length > 0 ? (
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
+              {courses.map((course) => (
+                <article key={course.id} className="rounded-xl border border-slate-200 bg-white p-6">
+                  <p className="text-sm font-semibold text-blue-600">{course.code}</p>
+                  <h3 className="mt-3 text-xl font-semibold text-slate-950">{course.name}</h3>
+                  <p className="mt-3 text-slate-600">
+                    {course.currency} {course.fee_amount}
+                  </p>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="mt-8 text-slate-600">
+              Course information is currently unavailable.
+            </p>
+          )}
         </div>
       </section>
     </main>

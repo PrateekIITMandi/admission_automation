@@ -47,6 +47,7 @@ Thumbs.db
 
 # Generated Next.js files
 next-env.d.ts
+AGENTS.md
 
 # Temporary, scratch, and tool output
 tmp/
